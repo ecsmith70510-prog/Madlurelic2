@@ -1,0 +1,14 @@
+{
+  "$type": "ThunderRoad.Skill.CustomSkillData, ThunderRoad",
+  "id": "MadluRelic_Trident",
+  "version": 0,
+  "skillTreeDisplayName": "Madlu Relic: Trident form (Water / Storm)",
+  "description": "Unlocks Madlu Relic's Trident form: a blue Greek-style trident charged with Storm lightning.",
+  "primarySkillTreeId": "MadluRelic",
+  "tier": 1,
+  "allowSkill": true,
+  "showInTree": true,
+  "hideInSkillMenu": false,
+  "isDefaultSkill": false,
+  "costOverride": -1
+}

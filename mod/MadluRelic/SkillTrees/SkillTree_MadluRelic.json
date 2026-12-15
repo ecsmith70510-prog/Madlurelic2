@@ -1,0 +1,24 @@
+{
+  "$type": "ThunderRoad.SkillTreeData, ThunderRoad",
+  "id": "MadluRelic",
+  "version": 0,
+  "displayName": "Madlu Relic",
+  "description": "Place Madlu Relic in the Obelisk to awaken its forms: Sword (Fire), Staff (Gravity), Spear (Shadow) and Trident (Water / Storm).",
+  "maxTier": 1,
+  "showInInfuser": true,
+  "color": {
+    "r": 0.35,
+    "g": 0.6,
+    "b": 1.0,
+    "a": 1.0
+  },
+  "emissionColor": {
+    "r": 0.35,
+    "g": 0.6,
+    "b": 1.0,
+    "a": 1.0
+  },
+  "orbPitch": 1.0,
+  "costMultiplier": 1.0,
+  "crystalItemId": "MadluRelic"
+}

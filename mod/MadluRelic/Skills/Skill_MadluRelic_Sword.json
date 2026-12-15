@@ -1,0 +1,14 @@
+{
+  "$type": "ThunderRoad.Skill.CustomSkillData, ThunderRoad",
+  "id": "MadluRelic_Sword",
+  "version": 0,
+  "skillTreeDisplayName": "Madlu Relic: Sword form (Fire)",
+  "description": "Unlocks Madlu Relic's Sword form: a straight, slim red blade imbued with Fire. Press A while holding Madlu Relic to change form.",
+  "primarySkillTreeId": "MadluRelic",
+  "tier": 1,
+  "allowSkill": true,
+  "showInTree": true,
+  "hideInSkillMenu": false,
+  "isDefaultSkill": false,
+  "costOverride": -1
+}

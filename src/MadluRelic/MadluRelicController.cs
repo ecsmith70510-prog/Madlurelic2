@@ -119,7 +119,17 @@ namespace MadluRelic
                 next = (next + 1) % count;
                 if (RelicUnlocks.IsUnlocked((RelicForm)next)) break;
             }
-            if (next == (int)form) return;
+            if (next == (int)form)
+            {
+                // Nothing else unlocked yet: a short low fizzle instead of a transformation.
+                if (audioSource != null && audioSource.clip != null)
+                {
+                    audioSource.pitch = 0.45f;
+                    audioSource.Play();
+                }
+                Debug.Log(MadluRelicScript.LogTag + "No other forms unlocked yet; unlock them at the Obelisk.");
+                return;
+            }
             BeginTransform((RelicForm)next);
         }
 

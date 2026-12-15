@@ -89,7 +89,7 @@ namespace MadluRelic
 
         private static CatalogData FindSpell(string id)
         {
-            List<CatalogData> skills = Catalog.GetDataList(Category.Skill);
+            List<CatalogData> skills = Catalog.GetDataList(Cats.Skill);
             if (skills == null) return null;
             foreach (CatalogData data in skills)
                 if (data != null && string.Equals(data.id, id, StringComparison.OrdinalIgnoreCase)

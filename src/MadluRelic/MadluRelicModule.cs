@@ -15,6 +15,14 @@ namespace MadluRelic
             base.OnItemLoaded(item);
             try
             {
+                if (RelicUnlocks.RelicIsCrystal) AddCrystalComponent(item);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(MadluRelicScript.LogTag + "Adding the crystal component failed: " + e.Message);
+            }
+            try
+            {
                 if (item.gameObject.GetComponent<MadluRelicController>() == null)
                     item.gameObject.AddComponent<MadluRelicController>().Init(item);
             }
@@ -22,6 +30,17 @@ namespace MadluRelic
             {
                 Debug.LogError(MadluRelicScript.LogTag + "Setting up a spawned relic failed: " + e);
             }
+        }
+
+        /// <summary>
+        /// Skill crystals carry a SkillTreeCrystal component on their model. The
+        /// relic's model comes from a sword, so one is added for the crystal module.
+        /// </summary>
+        private static void AddCrystalComponent(Item item)
+        {
+            Type type = typeof(Item).Assembly.GetType("ThunderRoad.SkillTreeCrystal");
+            if (type == null || item.gameObject.GetComponentInChildren(type, true) != null) return;
+            item.gameObject.AddComponent(type);
         }
     }
 }

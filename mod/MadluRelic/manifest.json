@@ -1,8 +1,8 @@
 {
   "Name": "Madlu Relic",
-  "Description": "A transforming magical weapon with five forms: Hilt, Sword, Staff, Spear and Trident. Press A while holding it to change form. TEST BUILD 0.2.0.",
+  "Description": "A transforming magical weapon with five forms: Hilt, Sword, Staff, Spear and Trident. Press A while holding it to change form. TEST BUILD 0.3.0.",
   "Author": "Madlu Relic",
-  "ModVersion": "0.2.0",
+  "ModVersion": "0.3.0",
   "GameVersion": "1.0.0.0",
   "Thumbnail": ""
 }

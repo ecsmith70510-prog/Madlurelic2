@@ -44,7 +44,7 @@ namespace MadluRelic
         private void EnsureRegistered()
         {
             if (!Catalog.IsJsonLoaded()) return;
-            List<CatalogData> items = Catalog.GetDataList(Category.Item);
+            List<CatalogData> items = Catalog.GetDataList(Cats.Item);
             if (items == null || items.Count == 0)
             {
                 if (!loggedWaiting)
@@ -57,7 +57,11 @@ namespace MadluRelic
 
             // Already registered (the catalog can be rebuilt, which drops it).
             for (int i = 0; i < items.Count; i++)
-                if (items[i] != null && items[i].id == ItemId) return;
+                if (items[i] != null && items[i].id == ItemId)
+                {
+                    RelicUnlocks.SetupProgression(items[i] as ItemData);
+                    return;
+                }
 
             ItemData baseSword = PickBaseSword(items);
             if (baseSword == null)
@@ -74,15 +78,16 @@ namespace MadluRelic
             relic.description = "A transforming magical relic. Press A while holding it to change form: Hilt (Lightning), Sword (Fire), Staff (Gravity), Spear (Shadow), Trident (Water / Storm).";
             relic.author = "Madlu Relic";
             relic.drainImbueWhenIdle = false;
-            relic.modules = baseSword.modules != null
-                ? new List<ItemModule>(baseSword.modules)
-                : new List<ItemModule>();
-            relic.modules.Add(new MadluRelicModule { itemData = relic });
+            // Our module goes first so it runs before any other module on spawn
+            // (it adds the parts a skill-crystal module expects).
+            relic.modules = new List<ItemModule> { new MadluRelicModule { itemData = relic } };
+            if (baseSword.modules != null) relic.modules.AddRange(baseSword.modules);
             try { relic.Init(); }
             catch { relic.hashId = Animator.StringToHash(ItemId.ToLower()); }
 
-            CatalogCategory category = Catalog.GetCategoryData(Category.Item);
+            CatalogCategory category = Catalog.GetCategoryData(Cats.Item);
             bool added = category != null && category.AddCatalogData(relic);
+            if (added) RelicUnlocks.SetupProgression(relic);
             Debug.Log(LogTag + (added ? "Added" : "Could not add") + " Madlu Relic (based on '" +
                       baseSword.id + "', spawn book category '" + relic.category + "').");
         }
@@ -131,6 +136,6 @@ namespace MadluRelic
 
     public static class MadluRelicVersion
     {
-        public const string Text = "0.2.0-test";
+        public const string Text = "0.3.0-test";
     }
 }
