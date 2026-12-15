@@ -1,0 +1,27 @@
+{
+  "$type": "ThunderRoad.ItemData, ThunderRoad",
+  "id": "MadluRelic",
+  "sensitiveContent": "None",
+  "sensitiveFilterBehaviour": "Discard",
+  "version": 1,
+  "displayName": "Madlu Relic",
+  "description": "A transforming relic. Starts as a Hilt. Press A while holding to cycle unlocked forms. Place it in the Obelisk to unlock Sword, Staff, Spear and Trident.",
+  "author": "Madlu Relic",
+  "type": "Weapon",
+  "category": "Sword",
+  "tier": 2,
+  "value": 0,
+  "rewardValue": 0,
+  "levelRequired": 0,
+  "flags": "Spinnable",
+  "prefabAddress": "REPLACE_WITH_VANILLA_SWORD_PREFAB_ADDRESS",
+  "pooledCount": 0,
+  "androidPooledCount": 0,
+  "mass": 1.2,
+  "drag": 0,
+  "angularDrag": 0.05,
+  "modules": [
+    { "$type": "MadluRelic.MadluRelicModule, MadluRelic" }
+  ],
+  "entityModules": []
+}

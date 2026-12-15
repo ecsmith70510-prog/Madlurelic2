@@ -1,0 +1,1 @@
+Copy ThunderRoad.dll and UnityEngine*.dll from the game's Managed folder here (same set Shrine used).

@@ -1,0 +1,29 @@
+name: Build Madlu Relic
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check game DLLs are present
+        run: |
+          for f in ThunderRoad UnityEngine UnityEngine.CoreModule UnityEngine.AudioModule UnityEngine.PhysicsModule UnityEngine.ParticleSystemModule; do
+            test -f references/$f.dll || { echo "MISSING references/$f.dll - upload the game DLLs to the references folder"; exit 1; }
+          done
+      - name: Build
+        run: dotnet build src/MadluRelic.csproj -c Release -o out
+      - name: Package mod folder
+        run: |
+          mkdir -p pkg/MadluRelic/Items
+          cp out/MadluRelic.dll pkg/MadluRelic/
+          cp Mod_JSON/manifest.json pkg/MadluRelic/
+          cp Mod_JSON/Items/*.json pkg/MadluRelic/Items/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MadluRelic
+          path: pkg
