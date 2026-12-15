@@ -12,15 +12,17 @@ Madlu Relic is one weapon with five forms. Hold it and press **A** (right hand) 
 | Spear   | Shadow          | Long, thin and black, with glowing blue details  |
 | Trident | Water / Storm   | Blue, Greek-style, three prongs                  |
 
-## Current status: test build 0.1.0
+## Current status: test build 0.2.0
 
-This build checks the basics on a real Quest:
+![The five forms](docs/forms-preview.png)
 
-- **Madlu Relic** appears in the spawn book in the Sword category. Its shape is copied from a game sword for now.
-- Pressing **A** (or **X**) while holding it cycles Hilt → Sword → Staff → Spear → Trident → Hilt. Each change plays a colour shift, a glow flash, an expanding ring and a sound.
+- **Madlu Relic** appears in the spawn book in the Sword category. It starts in **Hilt** form.
+- Press **A** (or **X**) while holding it to transform: the current form pulls back into the hilt and the next one grows out of it, with a flash, an expanding ring and a sound.
+- Each form has its own shape, built in code (see the picture above). The sword's colliders and damage points are moved to match each form's length. In Hilt form the blade colliders are off.
+- Elemental magic uses the game's own spells: **Hilt** = Lightning, **Sword** = Fire, **Staff** = Gravity, **Trident** = Lightning (storm). The charge stays topped up. **Spear** (Shadow) has no matching game spell, so it isn't imbued yet.
 - All five forms are unlocked in this build.
 
-Still to do: custom shapes for each form, the elemental magic for each form, and unlocking forms at the Obelisk.
+Still to do: Obelisk unlocks, custom effects for Shadow and Water, and tuning after testing.
 
 ## Installing
 
@@ -32,7 +34,10 @@ Still to do: custom shapes for each form, the elemental magic for each form, and
 ## What to report after testing
 
 - Does **Madlu Relic** show up in the spawn book? Which category is it in?
-- When you hold it and press **A**, does it change colour and make a sound?
+- Does it start as a small hilt? When you press **A**, does it change shape and play a sound?
+- Do the forms show up in the right colours, or are any invisible, white or pink?
+- Can you hit enemies with Sword, Staff, Spear and Trident? Does the reach feel right?
+- Do Hilt, Sword, Staff and Trident show lightning, fire or gravity effects?
 - Does the game crash or show any error?
 
 ## Building from source

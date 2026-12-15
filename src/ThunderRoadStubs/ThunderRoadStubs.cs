@@ -85,6 +85,7 @@ namespace ThunderRoad
         public string author;
         public string category;
         public string prefabAddress;
+        public bool drainImbueWhenIdle;
         public Type type;
         public List<ItemModule> modules;
     }
@@ -107,4 +108,15 @@ namespace ThunderRoad
     }
     public class Handle : Interactable { }
     public class RagdollHand : MonoBehaviour { }
+
+    // Misc/Damager.cs (real base: MonoBehaviour)
+    public class Damager : MonoBehaviour { }
+
+    // Misc/ColliderGroup.cs (real base: ThunderBehaviour)
+    public class ColliderGroup : MonoBehaviour
+    {
+        public Renderer imbueEffectRenderer;
+        public Renderer imbueEmissionRenderer;
+        public List<Collider> colliders;
+    }
 }

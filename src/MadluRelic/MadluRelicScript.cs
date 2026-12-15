@@ -71,8 +71,9 @@ namespace MadluRelic
             relic.id = ItemId;
             relic.localizationId = null;
             relic.displayName = "Madlu Relic";
-            relic.description = "A transforming magical relic. Press A while holding it to change form.";
+            relic.description = "A transforming magical relic. Press A while holding it to change form: Hilt (Lightning), Sword (Fire), Staff (Gravity), Spear (Shadow), Trident (Water / Storm).";
             relic.author = "Madlu Relic";
+            relic.drainImbueWhenIdle = false;
             relic.modules = baseSword.modules != null
                 ? new List<ItemModule>(baseSword.modules)
                 : new List<ItemModule>();
@@ -130,6 +131,6 @@ namespace MadluRelic
 
     public static class MadluRelicVersion
     {
-        public const string Text = "0.1.0-test";
+        public const string Text = "0.2.0-test";
     }
 }
